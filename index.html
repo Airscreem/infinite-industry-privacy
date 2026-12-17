@@ -19,7 +19,7 @@
         --line: #314355; --link: #8edbf7; --cue: #efc17b; --panel: #1b2b3c; }
     }
     * { box-sizing: border-box }
-    body, h1, h2, p, ul { margin: 0 }
+    body, h1, h2, p, ul, ol { margin: 0 }
     [hidden] { display: none !important }
     a { color: var(--link); text-underline-offset: .17em; text-decoration-thickness: 1px }
     a:hover { text-decoration-thickness: 2px }
@@ -57,8 +57,8 @@
     section { scroll-margin-top: 2rem; padding-block: 1.9rem; border-bottom: 1px solid var(--line) }
     section:last-child { padding-bottom: 0; border: 0 }
     h2 { font-size: clamp(1.25rem, 4vw, 1.52rem); letter-spacing: -.018em; line-height: 1.3; margin-bottom: .85rem }
-    p + p, ul + p, p + ul { margin-top: .8rem }
-    ul { padding-inline-start: 1.22rem }
+    p + p, ul + p, p + ul, ol + p, p + ol { margin-top: .8rem }
+    ul, ol { padding-inline-start: 1.35rem }
     li + li { margin-top: .45rem }
     li::marker { color: var(--cue) }
     .choice { background: var(--panel); border-left: 3px solid var(--cue); padding: 1rem 1.2rem; margin-top: 1.25rem }
@@ -132,12 +132,12 @@
       <div class="title" lang="ru">
         <p class="kicker">Бета-версия · TestFlight для iOS</p>
         <h1>Политика конфиденциальности</h1>
-        <time datetime="2026-12-17">Редакция от 17 декабря 2026 года</time>
+        <time datetime="2026-12-17">17 декабря 2026 года · Редакция 2</time>
       </div>
       <div class="title" lang="en">
         <p class="kicker">iOS beta · TestFlight</p>
         <h1>Privacy policy</h1>
-        <time datetime="2026-12-17">Updated December 17, 2026</time>
+        <time datetime="2026-12-17">December 17, 2026 · Revision 2</time>
       </div>
     </div>
   </header>
@@ -149,12 +149,12 @@
         <a data-n="02" href="#ru-analytics">Аналитика Amplitude</a>
         <a data-n="03" href="#ru-retention">Сроки хранения</a>
         <a data-n="04" href="#ru-apple">Apple TestFlight</a>
-        <a data-n="05" href="#ru-contact">Ваши права и связь</a>
+        <a data-n="05" href="#ru-contact">Удаление данных и ваши права</a>
       </nav>
       <article>
         <p class="lead">Команда <strong>Two Afloat</strong> разрабатывает <strong>Infinite Industry: Idle Space</strong>. Эта политика касается тестовой версии игры для iPhone. За обработку данных отвечает разработчик, указанный на странице игры в TestFlight. Мы используем данные, чтобы понять, где игроки останавливаются, улучшать обучение и исправлять ошибки.</p>
         <div class="choice">
-          <strong>Аналитика игры добровольна.</strong> Если игра предложит отправлять события в Amplitude, можно выбрать «Нет, спасибо» и продолжить играть без ограничений. Отключить аналитику можно в настройках игры. У Apple TestFlight есть собственные правила сбора данных.
+          <strong>Аналитика игры добровольна.</strong> Если игра предложит отправлять события в Amplitude, можно выбрать «Нет, спасибо» и продолжить играть без ограничений. В настройках можно <a href="#ru-retention">отключить аналитику</a> и <a href="#ru-contact">запросить удаление данных</a>. У Apple TestFlight есть собственные правила сбора данных.
         </div>
 
         <section id="ru-device">
@@ -178,9 +178,11 @@
 
         <section id="ru-retention">
           <h2>Сроки хранения и отзыв согласия</h2>
-          <p><strong>На устройстве.</strong> В очереди может находиться до 256 событий. После подтверждения доставки игра убирает отправленные события из очереди. При следующей попытке отправки она отбрасывает события старше семи суток. Если игру не открывать, очередь может храниться дольше.</p>
-          <p><strong>В Amplitude.</strong> Срок хранения событий составляет 90 дней с момента получения сервисом. По окончании срока события подлежат удалению. Техническая обработка удаления может занять дополнительное время.</p>
-          <p><strong>Чтобы отозвать согласие,</strong> откройте настройки игры и нажмите «Отключить» в строке аналитики. Игра прекратит сбор, отменит текущую отправку и удалит локальную очередь и идентификатор аналитики. При новом согласии появится новый идентификатор. Уже полученные сервисом данные удаляются отдельно.</p>
+          <p>Чтобы отозвать согласие, откройте настройки игры и нажмите <strong>«Отключить»</strong> в строке аналитики. Игра прекратит сбор, отменит текущую отправку и очистит очередь на телефоне. События, которые Amplitude уже получил, можно <a href="#ru-contact">удалить по отдельному запросу</a>.</p>
+          <p><strong>События в Amplitude</strong> хранятся 90 дней с момента получения каждого события. По истечении этого срока сервис запускает удаление. Обработка может занять дополнительное время.</p>
+          <p><strong>Код для запроса удаления</strong> хранится на iPhone, пока аналитика включена, и ещё 90 дней после её отключения. По этому коду мы можем найти ваши события. Игра создаёт случайный код и использует его для расчёта идентификатора аналитики. Сам код игра в Amplitude не отправляет.</p>
+          <p>При повторном согласии игра создаёт новый код и идентификатор. Срок прежнего кода не продлевается. Игра удаляет просроченные коды во время работы. Если игра была закрыта или свёрнута, она сделает это при следующем запуске или возврате в бета-версию с функцией аналитики.</p>
+          <p><strong>Очередь на iPhone</strong> вмещает до 256 событий. Игра убирает события после подтверждения доставки и отбрасывает события старше семи суток при следующей попытке отправки. Если игру не открывать, очередь может храниться дольше.</p>
         </section>
 
         <section id="ru-apple">
@@ -192,9 +194,15 @@
 
         <section id="ru-contact">
           <h2>Как связаться с нами и запросить удаление</h2>
-          <p>По вопросам конфиденциальности и для удаления данных напишите команде Two Afloat на <a href="mailto:airscreem@gmail.com">airscreem@gmail.com</a>.</p>
+          <p>Запросить удаление событий из Amplitude можно и после отключения аналитики. Лучше сделать это до удаления игры, пока на iPhone доступны коды.</p>
+          <ol>
+            <li>В настройках игры в разделе аналитики нажмите <strong>«Запросить удаление»</strong>.</li>
+            <li>Выберите <strong>«Открыть черновик»</strong>. Если почта не открывается, выберите <strong>«Скопировать запрос»</strong> и вставьте текст в письмо. Оба действия отключают аналитику, если она включена.</li>
+            <li>Проверьте письмо и отправьте его команде Two Afloat на <a href="mailto:airscreem@gmail.com">airscreem@gmail.com</a>. В тексте будут все действующие коды этой установки. Игра сама письмо не отправляет.</li>
+          </ol>
+          <p>Мы проверим коды, запросим удаление найденных данных в Amplitude и сообщим вам о результате после проверки статуса. Это может занять время. Игровой прогресс и данные Apple TestFlight останутся без изменений.</p>
+          <p>Если кнопки нет, вы уже удалили игру или у вас есть другие вопросы о конфиденциальности, <a href="mailto:airscreem@gmail.com">напишите нам напрямую</a>. Одного ID игрока, даты или номера сборки недостаточно для точного поиска. Если мы не сможем найти ваши события, то сообщим об этом. Не публикуйте коды удаления и не присылайте пароли или коды Apple.</p>
           <p>Вы можете запросить доступ к данным, исправление, ограничение обработки или удаление. В зависимости от применимого законодательства вы также можете возразить против обработки, запросить перенос данных или обратиться в надзорный орган.</p>
-          <p>Укажите, к каким данным относится запрос. Для поиска событий могут помочь номер сборки и примерные даты игры. ID игрока в настройках отличается от идентификатора аналитики. Если мы не сможем надёжно сопоставить события с вашей установкой, сообщим об этом. Не отправляйте пароли или коды Apple.</p>
           <p>Мы используем адрес и содержание обращения, чтобы проверить запрос и ответить. Храним переписку на время обработки обращения и дольше, только если этого требует закон. Обновления политики публикуем на этой странице с новой датой редакции.</p>
           <p class="fine">Эта страница не использует собственные файлы cookie или счётчики аналитики. Сервис хостинга обрабатывает технические данные соединения для доставки страницы. Если вы открываете её на <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" hreflang="en">GitHub Pages</a>, GitHub записывает и хранит ваш IP-адрес в целях безопасности.</p>
           <a class="top" href="#ru">Наверх ↑</a>
@@ -208,12 +216,12 @@
         <a data-n="02" href="#en-analytics">Amplitude analytics</a>
         <a data-n="03" href="#en-retention">Retention and consent</a>
         <a data-n="04" href="#en-apple">Apple TestFlight</a>
-        <a data-n="05" href="#en-contact">Your rights and contact</a>
+        <a data-n="05" href="#en-contact">Data deletion and your rights</a>
       </nav>
       <article>
         <p class="lead">The <strong>Two Afloat</strong> team develops <strong>Infinite Industry: Idle Space</strong>. This policy covers the iPhone beta. The developer listed on the game’s TestFlight page is responsible for how the game processes your data. We use data to understand where players get stuck, improve the tutorial and fix bugs.</p>
         <div class="choice">
-          <strong>Game analytics are optional.</strong> If the game asks to send events to Amplitude, choose “No, thanks” to keep playing with all features available. You can turn analytics off in the game’s settings. Apple TestFlight handles its own data separately.
+          <strong>Game analytics are optional.</strong> If the game asks to send events to Amplitude, choose “No, thanks” to keep playing with all features available. In Settings you can <a href="#en-retention">turn analytics off</a> and <a href="#en-contact">request data deletion</a>. Apple TestFlight handles its own data separately.
         </div>
 
         <section id="en-device">
@@ -237,9 +245,11 @@
 
         <section id="en-retention">
           <h2>Retention and withdrawing consent</h2>
-          <p><strong>On your device.</strong> The game can queue up to 256 events. It removes sent events after delivery is confirmed. At the next upload attempt, it discards events older than seven days. The queue may remain on your device longer if you do not open the game.</p>
-          <p><strong>In Amplitude.</strong> The event retention period is 90 days from receipt by the service. Events are scheduled for deletion when that period ends. The deletion process may take additional time.</p>
-          <p><strong>To withdraw consent,</strong> open Settings in the game and tap “Disable” next to beta analytics. The game stops collecting events, cancels the current upload and clears the local queue and analytics ID. Giving consent again creates a new ID. Data already received by the service requires separate deletion.</p>
+          <p>To withdraw consent, open Settings in the game and tap <strong>“Disable”</strong> next to beta analytics. The game stops collecting events, cancels the current upload and clears the queue on your phone. You can <a href="#en-contact">request deletion</a> of events Amplitude has already received.</p>
+          <p><strong>Events in Amplitude</strong> are stored for 90 days from the time Amplitude receives each event. Amplitude then schedules the event for deletion. Processing may take additional time.</p>
+          <p><strong>The deletion code on your iPhone</strong> is available while analytics is on and for 90 days after you turn it off. This code helps us find your events. The game generates a random code and uses it to derive your analytics ID. The game never sends the code itself to Amplitude.</p>
+          <p>If you give consent again, the game creates a new code and ID. The previous code keeps its original expiry date. The game clears expired codes while running. If the game was closed or in the background, it clears them the next time you open or resume a beta that supports analytics.</p>
+          <p><strong>The queue on your iPhone</strong> holds up to 256 events. The game removes events after delivery is confirmed and discards events older than seven days at the next upload attempt. The queue may remain on your device longer if you do not open the game.</p>
         </section>
 
         <section id="en-apple">
@@ -251,9 +261,15 @@
 
         <section id="en-contact">
           <h2>Contact us and request deletion</h2>
-          <p>For privacy questions or requests to delete your data, email the Two Afloat team at <a href="mailto:airscreem@gmail.com">airscreem@gmail.com</a>.</p>
+          <p>You can request deletion of events from Amplitude even after you turn analytics off. It’s best to do this before you delete the game, while your codes are still available on your iPhone.</p>
+          <ol>
+            <li>Open Settings in the game and tap <strong>“Request deletion”</strong> under beta analytics.</li>
+            <li>Choose <strong>“Open email draft”</strong>. If your email app doesn’t open, choose <strong>“Copy request”</strong> and paste the text into an email. Either action turns off analytics if enabled.</li>
+            <li>Review the email and send it to the Two Afloat team at <a href="mailto:airscreem@gmail.com">airscreem@gmail.com</a>. It includes all valid codes for this installation. The game does not send the email for you.</li>
+          </ol>
+          <p>We will verify the codes, ask Amplitude to delete the matching data and let you know the result after we check the status. This can take time. Your game progress and Apple TestFlight data are unaffected.</p>
+          <p>If the button is missing, you’ve already deleted the game or you have other privacy questions, <a href="mailto:airscreem@gmail.com">email us directly</a>. A player ID, date or build number alone cannot reliably identify your events. We’ll tell you if we cannot locate them. Keep your deletion codes private and never send passwords or Apple verification codes.</p>
           <p>You may request access to your data, correction, restriction of processing or deletion. Depending on applicable law, you may also object to processing, request data portability or complain to a supervisory authority.</p>
-          <p>Tell us which data your request concerns. Your build number and approximate play dates may help us investigate. The player ID in Settings differs from the analytics ID. If we cannot reliably match events to your installation, we will let you know. Please do not send passwords or Apple verification codes.</p>
           <p>We use your email address and message to verify and answer your request. We keep correspondence while handling the request and longer only where required by law. We publish policy changes here with an updated revision date.</p>
           <p class="fine">This page does not set its own cookies or run analytics. The hosting provider processes connection data to deliver the page. If you view it on <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, GitHub logs and stores your IP address for security purposes.</p>
           <a class="top" href="#en">Back to top ↑</a>
