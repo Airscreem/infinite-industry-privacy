@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Как Infinite Industry: Idle Space обрабатывает данные в бета-версии для iOS. Privacy policy for the iOS TestFlight beta.">
+  <title>Политика конфиденциальности · Infinite Industry: Idle Space</title>
+  <style>
+    :root {
+      --paper: #fcfcfa; --ink: #17273a; --text: #334558; --muted: #596777;
+      --line: #dce1e4; --link: #095d80; --cue: #966318; --panel: #f0f5f6;
+      font: 100%/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      color: var(--text); background: var(--paper); -webkit-text-size-adjust: 100%;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #111c28; --ink: #f4f6fb; --text: #d0dbe6; --muted: #adbbcb;
+        --line: #314355; --link: #8edbf7; --cue: #efc17b; --panel: #1b2b3c; }
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, ul { margin: 0 }
+    [hidden] { display: none !important }
+    a { color: var(--link); text-underline-offset: .17em; text-decoration-thickness: 1px }
+    a:hover { text-decoration-thickness: 2px }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+    strong, h2 { color: var(--ink) }
+    .wrap { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1.15rem, 5vw, 3rem) }
+    .mast { color: #f9fbfe; background: #0c1b2c; position: relative; overflow: hidden }
+    .mast .wrap { position: relative }
+    .bar, .brand, .languages { display: flex; align-items: center }
+    .bar { gap: .75rem; justify-content: space-between; padding-block: 1.15rem; border-bottom: 1px solid #ffffff24 }
+    .brand { gap: .72rem; color: white; font-size: .96rem; font-weight: 680; line-height: 1.18 }
+    .brand small { display: block; font-size: .65rem; letter-spacing: .22em; font-weight: 560; color: #eaca90; margin-top: .27rem }
+    .languages { gap: 2px; padding: 3px; border: 1px solid #637385; border-radius: 10px; background: #102135 }
+    .languages a { display: grid; place-items: center; min-height: 40px; min-width: 44px;
+      color: #e6effc; font-weight: 610; font-size: .84rem; text-decoration: none; border-radius: 7px }
+    .languages a[aria-current] { color: #101f30; background: #f1d29a }
+    .languages a:focus-visible { outline-color: white }
+    .title { padding-block: 2.9rem 2.8rem; position: relative }
+    .kicker { font-size: .76rem; font-weight: 640; letter-spacing: .12em; text-transform: uppercase; color: #efcc8e }
+    h1 { font-size: clamp(1.32rem, 6.72vw, 2.5rem); letter-spacing: -.032em; line-height: 1.15;
+      color: white; max-width: 32rem; margin-block: .75rem 1rem; overflow-wrap: anywhere }
+    .title time { font-size: .9rem; color: #bccddd }
+    .orbits { position: absolute; width: 35rem; height: auto; right: -5rem; top: 4.7rem; pointer-events: none }
+    .columns { display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+      align-items: start; padding-block: 3rem 4rem }
+    .contents { position: sticky; top: 2rem; font-size: .92rem }
+    .contents p { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+      font-weight: 660; margin-bottom: .85rem }
+    .contents a { display: flex; align-items: baseline; gap: .82rem; padding-block: .6rem; color: var(--text);
+      text-decoration: none; border-top: 1px solid var(--line); line-height: 1.48 }
+    .contents a:hover { color: var(--link); text-decoration: underline }
+    .contents a::before { content: attr(data-n); font: .78rem ui-monospace, monospace; color: var(--cue) }
+    article { max-width: 45rem; font-size: 1.035rem; overflow-wrap: anywhere }
+    .lead { font-size: 1.14rem; color: var(--ink); line-height: 1.58 }
+    section { scroll-margin-top: 2rem; padding-block: 1.9rem; border-bottom: 1px solid var(--line) }
+    section:last-child { padding-bottom: 0; border: 0 }
+    h2 { font-size: clamp(1.25rem, 4vw, 1.52rem); letter-spacing: -.018em; line-height: 1.3; margin-bottom: .85rem }
+    p + p, ul + p, p + ul { margin-top: .8rem }
+    ul { padding-inline-start: 1.22rem }
+    li + li { margin-top: .45rem }
+    li::marker { color: var(--cue) }
+    .choice { background: var(--panel); border-left: 3px solid var(--cue); padding: 1rem 1.2rem; margin-top: 1.25rem }
+    .fine { margin-top: 1.5rem; font-size: .91rem; color: var(--muted) }
+    .top { display: inline-block; margin-top: 1rem; padding-block: .6rem; font-size: .93rem }
+    @media (max-width: 61rem) {
+      .orbits { right: -13rem; opacity: .58 }
+    }
+    @media (max-width: 49rem) {
+      .columns { display: block; padding-block: 1.7rem 2.5rem }
+      .contents { display: none }
+      .title { padding-block: 2.1rem }
+      .orbits { right: -18rem; opacity: .23 }
+      .bar { padding-block: .76rem }
+      .brand { font-size: .88rem; gap: .48rem }
+      .brand svg { width: 34px }
+      .lead { font-size: 1.06rem }
+      section { padding-block: 1.6rem }
+      article { font-size: 1rem }
+    }
+    @media (max-width: 22rem) {
+      .brand svg { display: none }
+    }
+    @media print {
+      .mast, :root { color: #111; background: white; --ink: #111; --text: #111; --link: #222; --muted: #444 }
+      .mast *, .title time, .brand small { color: #111 }
+      .columns { display: block; padding-block: .5rem }
+      .languages, .contents, .orbits, .brand svg, .top { display: none }
+      h1 { font-size: 24pt }
+      h2 { break-after: avoid }
+      .title, section { padding-block: .8rem }
+      article { font-size: 11pt; max-width: none }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast" id="top">
+    <div class="wrap">
+      <svg class="orbits" viewBox="0 0 560 320" aria-hidden="true" fill="none">
+        <defs>
+          <radialGradient id="glow" cx=".23" cy=".2" r=".75">
+            <stop stop-color="#7096ad"/><stop offset=".52" stop-color="#284863"/><stop offset="1" stop-color="#0c1b2c"/>
+          </radialGradient>
+        </defs>
+        <g transform="rotate(-23 316 179)" stroke="#6684a0">
+          <ellipse cx="316" cy="179" rx="310" ry="115" opacity=".29"/>
+          <ellipse cx="316" cy="179" rx="257" ry="84" opacity=".43"/>
+          <ellipse cx="316" cy="179" rx="202" ry="54" opacity=".55"/>
+          <circle cx="316" cy="179" r="118" fill="url(#glow)" stroke="#81adbd" stroke-opacity=".43"/>
+          <path d="M198 179a118 118 0 0 1 159-111" stroke="#ffe0a2" stroke-width="2"/>
+          <path d="M114 179a202 54 0 0 0 404 0" stroke="#dfc088" stroke-width="1.3"/>
+          <path d="M59 179a257 84 0 0 0 514 0" stroke-opacity=".63"/>
+          <circle cx="145" cy="208" r="4.3" fill="#ffdc96" stroke="#ffdc96"/>
+        </g>
+        <path stroke="#b3d4e5" d="M98 85h8m-4-4v8m62-55h4m-2-2v4m315 72h6m-3-3v6"/>
+      </svg>
+      <div class="bar">
+        <div class="brand">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="13" stroke="#f4d293" stroke-width="2"/>
+            <path d="M13 25V15m7 13V12m7 13V15" stroke="#f4d293" stroke-width="2.6"/>
+            <path d="M5 22Q-3 32 14 27T38 12Q38 9 32 11" stroke="#f8f6e8" stroke-width="1.7"/>
+          </svg>
+          <span lang="en">Infinite Industry<small>IDLE SPACE</small></span>
+        </div>
+        <nav class="languages" aria-label="Язык / Language">
+          <a lang="ru" hreflang="ru" href="#ru" aria-label="Русский">RU</a>
+          <a lang="en" hreflang="en" href="#en" aria-label="English">EN</a>
+        </nav>
+      </div>
+      <div class="title" lang="ru">
+        <p class="kicker">Бета-версия · TestFlight для iOS</p>
+        <h1>Политика конфиденциальности</h1>
+        <time datetime="2026-12-17">Редакция от 17 декабря 2026 года</time>
+      </div>
+      <div class="title" lang="en">
+        <p class="kicker">iOS beta · TestFlight</p>
+        <h1>Privacy policy</h1>
+        <time datetime="2026-12-17">Updated December 17, 2026</time>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="ru" class="wrap columns" lang="ru">
+      <nav class="contents" aria-label="Разделы политики">
+        <p>На этой странице</p>
+        <a data-n="01" href="#ru-device">На устройстве</a>
+        <a data-n="02" href="#ru-analytics">Аналитика Amplitude</a>
+        <a data-n="03" href="#ru-retention">Сроки хранения</a>
+        <a data-n="04" href="#ru-apple">Apple TestFlight</a>
+        <a data-n="05" href="#ru-contact">Ваши права и связь</a>
+      </nav>
+      <article>
+        <p class="lead">Команда <strong>Two Afloat</strong> разрабатывает <strong>Infinite Industry: Idle Space</strong>. Эта политика касается тестовой версии игры для iPhone. За обработку данных отвечает разработчик, указанный на странице игры в TestFlight. Мы используем данные, чтобы понять, где игроки останавливаются, улучшать обучение и исправлять ошибки.</p>
+        <div class="choice">
+          <strong>Аналитика игры добровольна.</strong> Если игра предложит отправлять события в Amplitude, можно выбрать «Нет, спасибо» и продолжить играть без ограничений. Отключить аналитику можно в настройках игры. У Apple TestFlight есть собственные правила сбора данных.
+        </div>
+
+        <section id="ru-device">
+          <h2>Что остаётся на устройстве</h2>
+          <p>Игра сохраняет на iPhone прогресс, ресурсы, настройки, локальный идентификатор установки и данные для расчёта прогресса за время отсутствия. Для игры не нужно создавать учётную запись. В этой бете нет облачной синхронизации сохранений, покупок за реальные деньги и показа рекламы.</p>
+          <p>С разрешения пользователя iOS показывает локальные уведомления о завершении работ. Их можно отключить в настройках игры или iPhone.</p>
+          <p>Сброс аккаунта начинает игру заново и сохраняет настройки, включая выбор по аналитике. Чтобы удалить локальные данные приложения, удалите саму игру с устройства. При выгрузке приложения iOS может сохранить данные.</p>
+        </section>
+
+        <section id="ru-analytics">
+          <h2>Какие данные получает Amplitude</h2>
+          <p>Если в настройках игры нет пункта аналитики, эта сборка не отправляет события в Amplitude. В сборках с аналитикой отправка начинается только после выбора «Разрешить». Для первых 15 систем игра передаёт события по защищённому соединению HTTPS. Они помогают измерить, как часто игроки возвращаются, сколько времени проводят в игре и на каких этапах возникают трудности.</p>
+          <ul>
+            <li>Случайный идентификатор аналитики для этой установки, идентификаторы сеанса и события, дата и время события, платформа iOS, версия игры, сборки и баланса.</li>
+            <li>Начало сеанса, уход в фон, время в сеансе, длительность отсутствия и время, за которое начислен офлайн-прогресс.</li>
+            <li>Номер системы, этап игры, процент прогресса, выполненные задачи, действия и пропуски в обучении, сборка и запуск майнера, готовность к вылету и переходы между системами.</li>
+          </ul>
+          <p>Идентификатор позволяет связать несколько сеансов одной установки. Игра не передаёт в Amplitude имя, электронную почту, учётную запись Apple, рекламный идентификатор, содержимое экрана или файл сохранения. При установлении соединения сервису технически доступен IP-адрес. Игра не добавляет его и координаты в события.</p>
+          <p>Amplitude обрабатывает события для нас. В зависимости от региона проекта они направляются в инфраструктуру Amplitude в ЕС или США. Обработка может происходить за пределами вашей страны. Мы требуем от поставщиков равноценной защиты данных, в том числе по <a href="https://amplitude.com/terms/dpa" hreflang="en">условиям обработки данных Amplitude</a>. Мы не продаём эти данные и не используем их для рекламы или отслеживания действий в других приложениях.</p>
+        </section>
+
+        <section id="ru-retention">
+          <h2>Сроки хранения и отзыв согласия</h2>
+          <p><strong>На устройстве.</strong> В очереди может находиться до 256 событий. После подтверждения доставки игра убирает отправленные события из очереди. При следующей попытке отправки она отбрасывает события старше семи суток. Если игру не открывать, очередь может храниться дольше.</p>
+          <p><strong>В Amplitude.</strong> Срок хранения событий составляет 90 дней с момента получения сервисом. По окончании срока события подлежат удалению. Техническая обработка удаления может занять дополнительное время.</p>
+          <p><strong>Чтобы отозвать согласие,</strong> откройте настройки игры и нажмите «Отключить» в строке аналитики. Игра прекратит сбор, отменит текущую отправку и удалит локальную очередь и идентификатор аналитики. При новом согласии появится новый идентификатор. Уже полученные сервисом данные удаляются отдельно.</p>
+        </section>
+
+        <section id="ru-apple">
+          <h2>Какие данные собирает Apple TestFlight</h2>
+          <p>При тестировании Apple автоматически собирает и передаёт разработчику данные об использовании беты и сбоях, включая сведения об устройстве, версии iOS, сборке и сеансах. При приглашении по электронной почте разработчику могут быть доступны имя и адрес тестировщика. При входе только по публичной ссылке эти сведения в списке тестировщиков скрыты.</p>
+          <p>Если вы отправите отзыв, Apple может передать нам ваш текст, снимки экрана и контактные данные. Мы используем их для связи и устранения ошибок. Перед отправкой удалите со снимков лишние личные сведения.</p>
+          <p>Настройка Amplitude не влияет на TestFlight. Apple хранит отзывы о бете один год и может хранить сведения об использовании и сбоях до устранения ошибок. Подробнее в документе <a href="https://www.apple.com/legal/privacy/data/en/test-flight/" hreflang="en">TestFlight и конфиденциальность</a>.</p>
+        </section>
+
+        <section id="ru-contact">
+          <h2>Как связаться с нами и запросить удаление</h2>
+          <p>По вопросам конфиденциальности и для удаления данных напишите команде Two Afloat на <a href="mailto:airscreem@gmail.com">airscreem@gmail.com</a>.</p>
+          <p>Вы можете запросить доступ к данным, исправление, ограничение обработки или удаление. В зависимости от применимого законодательства вы также можете возразить против обработки, запросить перенос данных или обратиться в надзорный орган.</p>
+          <p>Укажите, к каким данным относится запрос. Для поиска событий могут помочь номер сборки и примерные даты игры. ID игрока в настройках отличается от идентификатора аналитики. Если мы не сможем надёжно сопоставить события с вашей установкой, сообщим об этом. Не отправляйте пароли или коды Apple.</p>
+          <p>Мы используем адрес и содержание обращения, чтобы проверить запрос и ответить. Храним переписку на время обработки обращения и дольше, только если этого требует закон. Обновления политики публикуем на этой странице с новой датой редакции.</p>
+          <p class="fine">Эта страница не использует собственные файлы cookie или счётчики аналитики. Сервис хостинга обрабатывает технические данные соединения для доставки страницы. Если вы открываете её на <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" hreflang="en">GitHub Pages</a>, GitHub записывает и хранит ваш IP-адрес в целях безопасности.</p>
+          <a class="top" href="#ru">Наверх ↑</a>
+        </section>
+      </article>
+    </div>
+    <div id="en" class="wrap columns" lang="en">
+      <nav class="contents" aria-label="Policy sections">
+        <p>On this page</p>
+        <a data-n="01" href="#en-device">On your device</a>
+        <a data-n="02" href="#en-analytics">Amplitude analytics</a>
+        <a data-n="03" href="#en-retention">Retention and consent</a>
+        <a data-n="04" href="#en-apple">Apple TestFlight</a>
+        <a data-n="05" href="#en-contact">Your rights and contact</a>
+      </nav>
+      <article>
+        <p class="lead">The <strong>Two Afloat</strong> team develops <strong>Infinite Industry: Idle Space</strong>. This policy covers the iPhone beta. The developer listed on the game’s TestFlight page is responsible for how the game processes your data. We use data to understand where players get stuck, improve the tutorial and fix bugs.</p>
+        <div class="choice">
+          <strong>Game analytics are optional.</strong> If the game asks to send events to Amplitude, choose “No, thanks” to keep playing with all features available. You can turn analytics off in the game’s settings. Apple TestFlight handles its own data separately.
+        </div>
+
+        <section id="en-device">
+          <h2>What stays on your device</h2>
+          <p>The game stores your progress, resources, preferences, a local installation ID and information needed to calculate offline progress on your iPhone. You can play without creating an account. This beta has no cloud save sync, real-money purchases or ads.</p>
+          <p>With your permission, iOS can show local notifications when work finishes. You can switch these off in the game or in your iPhone settings.</p>
+          <p>Reset Account starts a new game and keeps your preferences, including your analytics choice. To remove local app data, delete the game from your device. Offloading the app may preserve data.</p>
+        </section>
+
+        <section id="en-analytics">
+          <h2>What Amplitude receives</h2>
+          <p>If there is no analytics option in the game’s settings, your build does not send events to Amplitude. In builds with analytics, the game only starts sending events after you choose “Allow”. It sends events for the first 15 systems over HTTPS. This helps us understand how often players return, how long they play and which steps cause difficulties.</p>
+          <ul>
+            <li>A random analytics ID for this installation, session and event identifiers, event date and time, the iOS platform, app version, build number and game balance version.</li>
+            <li>Session starts, moves to the background, time spent in a session, time away and the portion of that time credited as offline progress.</li>
+            <li>System number, game phase, progress percentage, completed tasks, tutorial actions and skips, miner assembly and launch, readiness to depart and transitions between systems.</li>
+          </ul>
+          <p>The analytics ID connects sessions from the same installation. The game does not send Amplitude your name, email, Apple Account, advertising ID, screen contents or save file. The service can see your IP address when a connection is made. The game does not include that address or location coordinates in event data.</p>
+          <p>Amplitude processes events on our behalf. Depending on the project region, events go to Amplitude infrastructure in the EU or the US. Processing may take place outside your country. We require service providers to protect your data to an equivalent standard, including under <a href="https://amplitude.com/terms/dpa">Amplitude’s data processing terms</a>. We do not sell this data or use it for advertising or tracking you across apps.</p>
+        </section>
+
+        <section id="en-retention">
+          <h2>Retention and withdrawing consent</h2>
+          <p><strong>On your device.</strong> The game can queue up to 256 events. It removes sent events after delivery is confirmed. At the next upload attempt, it discards events older than seven days. The queue may remain on your device longer if you do not open the game.</p>
+          <p><strong>In Amplitude.</strong> The event retention period is 90 days from receipt by the service. Events are scheduled for deletion when that period ends. The deletion process may take additional time.</p>
+          <p><strong>To withdraw consent,</strong> open Settings in the game and tap “Disable” next to beta analytics. The game stops collecting events, cancels the current upload and clears the local queue and analytics ID. Giving consent again creates a new ID. Data already received by the service requires separate deletion.</p>
+        </section>
+
+        <section id="en-apple">
+          <h2>What Apple TestFlight collects</h2>
+          <p>During testing, Apple automatically collects beta usage and crash data and shares it with the developer, including device information, iOS version, build and sessions. If you were invited by email, the developer may see your name and email address. If you joined only through a public link, these details are hidden in the tester list.</p>
+          <p>If you submit feedback, Apple may share your comments, screenshots and contact information with us. We use them to follow up and resolve issues. Please remove any unnecessary personal details from screenshots before sharing them.</p>
+          <p>Your Amplitude choice does not affect TestFlight. Apple keeps beta feedback for one year and may retain crash and usage data until bugs are resolved. See <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight &amp; Privacy</a>.</p>
+        </section>
+
+        <section id="en-contact">
+          <h2>Contact us and request deletion</h2>
+          <p>For privacy questions or requests to delete your data, email the Two Afloat team at <a href="mailto:airscreem@gmail.com">airscreem@gmail.com</a>.</p>
+          <p>You may request access to your data, correction, restriction of processing or deletion. Depending on applicable law, you may also object to processing, request data portability or complain to a supervisory authority.</p>
+          <p>Tell us which data your request concerns. Your build number and approximate play dates may help us investigate. The player ID in Settings differs from the analytics ID. If we cannot reliably match events to your installation, we will let you know. Please do not send passwords or Apple verification codes.</p>
+          <p>We use your email address and message to verify and answer your request. We keep correspondence while handling the request and longer only where required by law. We publish policy changes here with an updated revision date.</p>
+          <p class="fine">This page does not set its own cookies or run analytics. The hosting provider processes connection data to deliver the page. If you view it on <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, GitHub logs and stores your IP address for security purposes.</p>
+          <a class="top" href="#en">Back to top ↑</a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <script>
+    // The full text remains accessible in both languages when scripts are disabled.
+    function showPolicy() {
+      const match = location.hash.match(/^#(ru|en)(?:-|$)/);
+      const lang = match ? match[1] : (navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en');
+      document.documentElement.lang = lang;
+      for (const element of document.querySelectorAll('.title, .columns')) {
+        element.hidden = element.lang !== lang;
+      }
+      for (const link of document.querySelectorAll('.languages a')) {
+        if (link.lang === lang) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      document.title = document.querySelector('.title:not([hidden]) h1').textContent + ' · Infinite Industry: Idle Space';
+      if (match && location.hash === '#' + lang) window.scrollTo(0, 0);
+      else if (match) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+    for (const link of document.querySelectorAll('.top, .languages a')) {
+      link.addEventListener('click', event => {
+        if (link.hash !== location.hash) return;
+        event.preventDefault();
+        window.scrollTo(0, 0);
+      });
+    }
+    window.addEventListener('hashchange', showPolicy);
+    showPolicy();
+  </script>
+</body>
+</html>
